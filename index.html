@@ -3,160 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кропка — книги, которые звучат</title>
+<title>Кропка — услышьте то, что читаете</title>
 <meta name="description" content="Читалка, в которой книга звучит: шаги, метель, колокол — ровно там, где это написано в тексте.">
-<meta property="og:title" content="Кропка — книги, которые звучат">
+<meta property="og:title" content="Кропка — услышьте то, что читаете">
 <meta property="og:description" content="Читаешь сам — а книга звучит. Звук идёт за твоим чтением.">
 <meta property="og:image" content="poster.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ED6F5C'/%3E%3C/svg%3E">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@700;800&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #EFEBE2; --card: #F7F5EF; --ink: #15140F; --ink-soft: #2A2620;
-    --ink-mute: #494332; --hair: #D8D2C4; --coral: #ED6F5C; --coral-text: #A63A1F;
+    --ink-mute: #5A5442; --hair: #D8D2C4; --coral: #ED6F5C; --coral-text: #A63A1F;
+    --shadow: 0 30px 60px -20px rgba(40,30,10,.35), 0 10px 20px -10px rgba(40,30,10,.25);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --paper: #15140F; --card: #211F18; --ink: #EFE7D2; --ink-soft: #D9D2C0;
       --ink-mute: #A8A294; --hair: #3A3629; --coral-text: #ED6F5C;
+      --shadow: 0 30px 60px -20px rgba(0,0,0,.7);
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 17px/1.55 Inter, system-ui, sans-serif;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 56px 0 24px; }
-  .meta {
-    font: 500 12px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--ink-mute); display: flex; align-items: center; gap: 10px;
-  }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); display: inline-block; }
-  h1 {
-    font: 800 clamp(44px, 10vw, 76px)/1 "Inter Tight", Inter, sans-serif;
-    letter-spacing: -.02em; margin: 18px 0 14px;
-  }
-  .lead { font: italic 400 clamp(19px, 3.6vw, 23px)/1.45 Literata, Georgia, serif; color: var(--ink-soft); margin: 0; }
-  video {
-    width: 100%; display: block; border-radius: 18px; border: 1px solid var(--hair);
-    background: #000; margin: 28px 0 8px;
-  }
-  .cap { font-size: 13px; color: var(--ink-mute); margin: 0; }
-  section { padding: 36px 0; border-top: 1px solid var(--hair); }
-  h2 {
-    font: 700 13px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--coral-text); margin: 0 0 18px;
-  }
-  p { margin: 0 0 14px; color: var(--ink-soft); }
-  .steps { display: grid; gap: 14px; counter-reset: s; padding: 0; margin: 0; list-style: none; }
-  .steps li {
-    background: var(--card); border: 1px solid var(--hair); border-radius: 14px;
-    padding: 16px 18px 16px 54px; position: relative; color: var(--ink-soft);
-  }
-  .steps li::before {
-    counter-increment: s; content: counter(s, upper-roman);
-    position: absolute; left: 18px; top: 15px; font: 700 16px/1.4 "Inter Tight", sans-serif;
-    color: var(--coral-text);
-  }
-  .steps b { color: var(--ink); font-weight: 500; }
-  .get { display: grid; gap: 12px; }
-  .btn {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 16px 20px; border-radius: 14px; text-decoration: none;
-    background: var(--card); border: 1px solid var(--hair); color: var(--ink);
-  }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, system-ui, sans-serif; overflow-x: hidden; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--coral-text); }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 800 22px/1 "Inter Tight", sans-serif; color: var(--ink); text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border-radius: 11px; }
+  .pill { font: 600 14px/1 Inter, sans-serif; padding: 12px 18px; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; }
+
+  .hero > *, .split > * { min-width: 0; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 40px 0 80px; }
+  .meta { font: 600 12px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); display: inline-block; animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(237,111,92,.6); } 60% { box-shadow: 0 0 0 10px rgba(237,111,92,0); } }
+  h1 { font: 800 clamp(46px, 7.4vw, 92px)/.98 "Inter Tight", Inter, sans-serif; letter-spacing: -.03em; margin: 22px 0 22px; }
+  h1 em { font: italic 400 1em/1 Literata, Georgia, serif; color: var(--coral-text); letter-spacing: -.02em; }
+  .lead { font: 400 clamp(18px, 2.2vw, 21px)/1.5 Inter, sans-serif; color: var(--ink-soft); max-width: 30em; margin: 0 0 30px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-big { display: inline-flex; align-items: center; gap: 10px; padding: 17px 26px; border-radius: 16px; font: 600 16px/1 Inter, sans-serif; text-decoration: none; }
+  .btn-big.main { background: var(--coral); color: #15140F; }
+  .btn-big.ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+
+  .phones { position: relative; height: 620px; }
+  .phone { position: absolute; width: 270px; aspect-ratio: 1206/2622; border-radius: 42px; padding: 9px; background: #0d0c0a; box-shadow: var(--shadow); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 34px; display: block; }
+  .phones .p1 { right: 150px; top: 30px; transform: rotate(-6deg); z-index: 2; }
+  .phones .p2 { right: 0; top: 0; transform: rotate(5deg); }
+  .wave { position: absolute; left: -34px; top: 150px; z-index: 3; }
+  .wave i { display: block; width: 6px; height: 24px; margin: 0 3px; float: left; background: var(--coral); border-radius: 3px; animation: eq 1.1s ease-in-out infinite; }
+  .wave i:nth-child(2) { animation-delay: .15s } .wave i:nth-child(3) { animation-delay: .3s } .wave i:nth-child(4) { animation-delay: .45s } .wave i:nth-child(5) { animation-delay: .6s }
+  @keyframes eq { 0%,100% { transform: scaleY(.35) } 50% { transform: scaleY(1.3) } }
+
+  section { padding: 90px 0; border-top: 1px solid var(--hair); }
+  .kicker { font: 600 13px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-text); margin: 0 0 18px; }
+  h2 { font: 800 clamp(32px, 4.6vw, 54px)/1.05 "Inter Tight", sans-serif; letter-spacing: -.02em; margin: 0 0 20px; max-width: 16em; }
+  .sub { color: var(--ink-soft); max-width: 36em; margin: 0 0 40px; }
+
+  .quote { font: italic 400 clamp(22px, 3vw, 32px)/1.45 Literata, Georgia, serif; max-width: 26em; margin: 0 auto; text-align: center; color: var(--ink); }
+  .quote mark { background: none; color: var(--coral-text); border-bottom: 2px dashed var(--coral); }
+  .quote small { display: block; font: 500 14px/1.4 Inter, sans-serif; font-style: normal; color: var(--ink-mute); margin-top: 18px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { background: var(--card); border: 1px solid var(--hair); border-radius: 22px; padding: 28px; }
+  .step .n { font: 800 44px/1 "Inter Tight", sans-serif; color: var(--coral); margin-bottom: 14px; }
+  .step b { display: block; font: 600 19px/1.3 Inter, sans-serif; margin-bottom: 8px; }
+  .step p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .split .phone { position: relative; margin: 0 auto; width: 290px; }
+
+  .wall { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .row { display: flex; gap: 18px; width: max-content; animation: slide 90s linear infinite; padding: 10px 0; }
+  .row.r2 { animation-direction: reverse; animation-duration: 110s; }
+  .wall:hover .row { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .row figure { margin: 0; width: 160px; flex: none; }
+  .row img { width: 160px; aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 10px 22px -10px rgba(0,0,0,.45); }
+  .row figcaption { font: 400 13px/1.3 Literata, Georgia, serif; color: var(--ink-soft); margin-top: 8px; }
+
+  
+  video { width: 100%; max-width: 860px; display: block; margin: 0 auto; border-radius: 22px; background: #000; box-shadow: var(--shadow); }
+
+  .get { display: grid; gap: 12px; max-width: 560px; }
+  .btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 16px; text-decoration: none; background: var(--card); border: 1px solid var(--hair); color: var(--ink); }
   .btn.main { background: var(--coral); border-color: var(--coral); color: #15140F; }
-  .btn b { font-weight: 500; }
+  .btn b { font-weight: 600; }
   .btn small { display: block; font-size: 13px; opacity: .75; }
   .btn span.arr { font-size: 20px; }
-  .soon { font-size: 15px; color: var(--ink-mute); }
-  .books { columns: 2 240px; column-gap: 28px; padding: 0; margin: 0; list-style: none; }
-  .books li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--hair); }
-  .books .t { font-family: Literata, Georgia, serif; color: var(--ink); }
-  .books .a { font-size: 13px; color: var(--ink-mute); display: block; }
-  footer { padding: 32px 0 56px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-mute); }
-  footer p { color: var(--ink-mute); font-size: 13px; }
-  a { color: var(--coral-text); }
+  .soon { color: var(--ink-mute); }
+
+  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--hair); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; }
+  .card .tag { font: 600 12px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--coral-text); margin-bottom: 14px; }
+  .card h3 { font: 800 30px/1.1 "Inter Tight", sans-serif; margin: 0 0 10px; }
+  .card p { color: var(--ink-soft); margin: 0 0 22px; }
+  .big-dl { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 16px; text-decoration: none; background: var(--coral); color: #15140F; transition: transform .2s; }
+  .big-dl:hover { transform: translateY(-2px); }
+  .big-dl b { font-weight: 600; font-size: 18px; display: block; }
+  .big-dl small { font-size: 13px; opacity: .75; }
+  .big-dl .arr { font-size: 24px; }
+  .tg-btn { background: #2AABEE; color: #fff; margin-top: auto; }
+  .big-dl.off { pointer-events: none; opacity: .45; }
+  .big-dl.off small::after { content: " · ссылка скоро"; }
+  .how { margin: 22px 0 0; padding-left: 20px; color: var(--ink-mute); font-size: 15px; }
+  .how li { margin-bottom: 6px; }
+  @media (max-width: 860px) { .dl { grid-template-columns: 1fr; } .card { padding: 24px; } }
+  footer { padding: 40px 0 60px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-mute); }
+  footer p { margin: 0 0 8px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .row, .wave i, .dot { animation: none } .reveal { opacity: 1; transform: none } }
+
+  @media (max-width: 860px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .phones { height: 470px; max-width: 380px; margin: 0 auto; width: 100%; }
+    .phone { width: 200px; border-radius: 32px; padding: 7px; }
+    .phone img { border-radius: 26px; }
+    .phones .p1 { right: auto; left: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .wave { left: 6px; top: -36px; }
+    section { padding: 64px 0; }
+    .split .phone { width: 240px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="meta"><span class="dot"></span> Закрытая бета</div>
-    <h1>Кропка</h1>
-    <p class="lead">Читаешь сам — а книга звучит. Шаги, метель, колокол, дверь — ровно там, где это написано в тексте.</p>
-    <video controls playsinline preload="metadata" poster="poster.jpg">
-      <source src="video.mp4" type="video/mp4">
-    </video>
-    <p class="cap">Ролик, 21 секунда. Со звуком.</p>
-  </header>
+  <nav>
+    <a class="brand" href="#"><img src="img/icon.png" alt=""> Кропка</a>
+    <a class="pill" href="#download">Скачать</a>
+  </nav>
 
-  <section id="download">
-    <h2>Скачать</h2>
-    <div class="get" id="links"><p class="soon">Ссылки появятся совсем скоро.</p></div>
-  </section>
-
-  <section>
-    <h2>Как это устроено</h2>
-    <ol class="steps">
-      <li><b>Звук подобран к тексту вручную.</b> Где мы, чьими ушами слышим, что могло звучать в ту эпоху. Где звук не нужен — тишина.</li>
-      <li><b>Звук идёт за твоим чтением, а не за таймером.</b> Читаешь медленнее — сцена длится дольше; перелистнул — звук на месте.</li>
-      <li><b>Только текст и звук.</b> Никакого голоса, который читает за тебя: книгу читаешь ты, «Кропка» подкладывает под неё мир.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Книги</h2>
-    <p>Русская, белорусская и зарубежная классика — школьная программа и не только. Свои книги (EPUB, FB2, PDF и другие) тоже можно читать.</p>
-    <ul class="books">
-      <li><span class="t">Мастер и Маргарита</span><span class="a">Михаил Булгаков</span></li>
-      <li><span class="t">Собачье сердце</span><span class="a">Михаил Булгаков</span></li>
-      <li><span class="t">Шинель</span><span class="a">Николай Гоголь</span></li>
-      <li><span class="t">Гроза</span><span class="a">Александр Островский</span></li>
-      <li><span class="t">Двенадцать</span><span class="a">Александр Блок</span></li>
-      <li><span class="t">Холодная осень</span><span class="a">Иван Бунин</span></li>
-      <li><span class="t">Курган · Бандароўна</span><span class="a">Янка Купала</span></li>
-      <li><span class="t">Літоўскі хутарок</span><span class="a">Максім Гарэцкі</span></li>
-      <li><span class="t">Дзіўная</span><span class="a">Міхась Зарэцкі</span></li>
-      <li><span class="t">Сердце-обличитель</span><span class="a">Эдгар По</span></li>
-      <li><span class="t">Вождь краснокожих · Фараон и хорал</span><span class="a">О. Генри</span></li>
-      <li><span class="t">Закон жизни · Под палубным тентом</span><span class="a">Джек Лондон</span></li>
-      <li><span class="t">Журналистика в Теннесси</span><span class="a">Марк Твен</span></li>
-    </ul>
-  </section>
-
-  <section id="about">
-    <h2>О проекте</h2>
-    <p id="about-text">«Кропка» — школьный проект из Беларуси: читалка, в которой у книги есть звуковой мир. Сейчас идёт закрытое тестирование — отзывы можно оставить прямо в приложении: Настройки → «Написать нам».</p>
-  </section>
-
-  <footer>
-    <p>Тексты — общественное достояние. Звуки — Sonniss GDC Game Audio Bundle. В ролике модель телефона «Samsung Galaxy S22» — highdefinitionsound (sketchfab.com/highdefinitionsound), CC BY 4.0.</p>
-  </footer>
+  <div class="hero">
+    <div>
+      <div class="meta"><span class="dot"></span> Закрытая бета · Android и iPhone</div>
+      <h1>Услышьте то, что <em>читаете</em></h1>
+      <p class="lead">Вы открываете книгу и надеваете наушники. Читаете как обычно, в своём темпе, а вокруг тихо звучит мир книги: лес, где идут герои, дождь за окном, вечерняя улица. Звук не мешает читать — он просто рядом, как в кино.</p>
+      <div class="cta">
+        <a class="btn-big main" href="#download">Попробовать →</a>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="phone p1"><img src="img/s/tab_read.jpg" alt="Вкладка «Чтение»"></div>
+      <div class="phone p2"><img src="img/s/tab_cat.jpg" alt="Каталог"></div>
+    </div>
+  </div>
 </div>
+
+<section>
+  <div class="wrap">
+    <p class="kicker reveal">Как читать в «Кропке»</p>
+    <h2 class="reveal">Не аудиокнига. Книга, которая звучит.</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><b>Фон — мир вокруг героев</b><p>Всё время, пока вы читаете, тихо звучит место действия: шумит лес, потрескивает камин, идёт дождь, гудит вечерняя улица. Герой вышел из дома или спустился к морю — фон плавно сменяется вместе с ним.</p></div>
+      <div class="step reveal"><div class="n">02</div><b>Не напрягает</b><p>Фон негромкий и ровный, как звук за окном. Он не отвлекает от текста, наоборот, помогает погрузиться: телефон и шум рядом отходят на второй план. Где звук не нужен — тишина.</p></div>
+      <div class="step reveal"><div class="n">03</div><b>И события на строчке</b><p>А если в тексте что-то происходит — скрипнула дверь, ударил гром, вдали залаяла собака, — вы слышите это ровно в тот момент, когда читаете эту строчку.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Как это работает</p>
+      <h2><span style="color:var(--coral)">&lt;2</span> знаков в секунду</h2>
+      <p class="sub">Наш алгоритм определяет скорость чтения по тому, как вы листаете страницы, с погрешностью меньше 2 знаков в секунду. Он учитывает, что читают неравномерно, и подстраивается, если вы отвлеклись или вернулись назад.</p>
+    </div>
+    <div class="reveal">
+      <p class="sub">Звуки — настоящие записи из профессиональной библиотеки. К каждой книге мы составляем звуковую партитуру: где какое место, что и на каком слове должно прозвучать. Потом для каждой строчки партитуры подбираем запись, которая звучит именно так, как написано в тексте.</p>
+      <p class="sub">Интернет нужен только чтобы скачать книгу, дальше всё работает без сети. Светлая или тёмная тема, размер шрифта, интервал, громкость звука. Интерфейс на русском и белорусском.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker reveal">Каталог</p>
+    <h2 class="reveal">Классика, которая звучит</h2>
+    <p class="sub reveal">В основном книги из школьной программы, русская и белорусская классика. Есть и зарубежная литература, и книги, которые просто хочется прочитать. Картины на обложках нарисовала программа, вдохновлённая синестезией: долгие звуки книги стали дымкой, события — мазками, тишина — воздухом.</p>
+  </div>
+  <div class="wall">
+    <div class="row"><figure><img loading="lazy" src="img/c/master_i_margarita.jpg" alt="Мастер и Маргарита"><figcaption>Мастер и Маргарита</figcaption></figure><figure><img loading="lazy" src="img/c/litouski_hutarok.jpg" alt="Літоўскі хутарок"><figcaption>Літоўскі хутарок</figcaption></figure><figure><img loading="lazy" src="img/c/groza.jpg" alt="Гроза"><figcaption>Гроза</figcaption></figure><figure><img loading="lazy" src="img/c/pikovaya_dama.jpg" alt="Пиковая дама"><figcaption>Пиковая дама</figcaption></figure><figure><img loading="lazy" src="img/c/kurhan.jpg" alt="Курган"><figcaption>Курган</figcaption></figure><figure><img loading="lazy" src="img/c/dziunaja.jpg" alt="Дзіўная"><figcaption>Дзіўная</figcaption></figure><figure><img loading="lazy" src="img/c/kapitanskaya_dochka.jpg" alt="Капитанская дочка"><figcaption>Капитанская дочка</figcaption></figure><figure><img loading="lazy" src="img/c/dorian_grey.jpg" alt="Портрет Дориана Грея"><figcaption>Портрет Дориана Грея</figcaption></figure><figure><img loading="lazy" src="img/c/voyna_mirov.jpg" alt="Война миров"><figcaption>Война миров</figcaption></figure><figure><img loading="lazy" src="img/c/serdce_oblichitel.jpg" alt="Сердце-обличитель"><figcaption>Сердце-обличитель</figcaption></figure><figure><img loading="lazy" src="img/c/bela.jpg" alt="Бэла"><figcaption>Бэла</figcaption></figure><figure><img loading="lazy" src="img/c/nos.jpg" alt="Нос"><figcaption>Нос</figcaption></figure><figure><img loading="lazy" src="img/c/alye_parusa.jpg" alt="Алые паруса"><figcaption>Алые паруса</figcaption></figure><figure><img loading="lazy" src="img/c/pestraya_lenta.jpg" alt="Пёстрая лента"><figcaption>Пёстрая лента</figcaption></figure><figure><img loading="lazy" src="img/c/staruha_izergil.jpg" alt="Старуха Изергиль"><figcaption>Старуха Изергиль</figcaption></figure><figure><img loading="lazy" src="img/c/bezhin_lug.jpg" alt="Бежин луг"><figcaption>Бежин луг</figcaption></figure><figure><img loading="lazy" src="img/c/rozhdestvenskaya_pesn.jpg" alt="Рождественская песнь"><figcaption>Рождественская песнь</figcaption></figure><figure><img loading="lazy" src="img/c/dvenadtsat_stulyev.jpg" alt="Двенадцать стульев"><figcaption>Двенадцать стульев</figcaption></figure><figure><img loading="lazy" src="img/c/lyubov_k_zhizni.jpg" alt="Любовь к жизни"><figcaption>Любовь к жизни</figcaption></figure><figure><img loading="lazy" src="img/c/vozhd_krasnokozhih.jpg" alt="Вождь краснокожих"><figcaption>Вождь краснокожих</figcaption></figure><figure><img loading="lazy" src="img/c/ostrov_pogibshih_korabley.jpg" alt="Остров погибших кораблей"><figcaption>Остров погибших кораблей</figcaption></figure><figure><img loading="lazy" src="img/c/zavalnia_karona.jpg" alt="Зачарованае царства"><figcaption>Зачарованае царства</figcaption></figure></div>
+    <div class="row r2"><figure><img loading="lazy" src="img/c/holodnaya_osen.jpg" alt="Холодная осень"><figcaption>Холодная осень</figcaption></figure><figure><img loading="lazy" src="img/c/dvenadtsat.jpg" alt="Двенадцать"><figcaption>Двенадцать</figcaption></figure><figure><img loading="lazy" src="img/c/viy.jpg" alt="Вий"><figcaption>Вий</figcaption></figure><figure><img loading="lazy" src="img/c/sobaka_baskerviley.jpg" alt="Собака Баскервилей"><figcaption>Собака Баскервилей</figcaption></figure><figure><img loading="lazy" src="img/c/bandarouna.jpg" alt="Бандароўна"><figcaption>Бандароўна</figcaption></figure><figure><img loading="lazy" src="img/c/prestuplenie.jpg" alt="Преступление и наказание"><figcaption>Преступление и наказание</figcaption></figure><figure><img loading="lazy" src="img/c/belaya_gvardiya.jpg" alt="Белая гвардия"><figcaption>Белая гвардия</figcaption></figure><figure><img loading="lazy" src="img/c/ostrov_sokrovisch.jpg" alt="Остров сокровищ"><figcaption>Остров сокровищ</figcaption></figure><figure><img loading="lazy" src="img/c/kentervil.jpg" alt="Кентервильское привидение"><figcaption>Кентервильское привидение</figcaption></figure><figure><img loading="lazy" src="img/c/taman.jpg" alt="Тамань"><figcaption>Тамань</figcaption></figure><figure><img loading="lazy" src="img/c/mumu.jpg" alt="Муму"><figcaption>Муму</figcaption></figure><figure><img loading="lazy" src="img/c/kashtanka.jpg" alt="Каштанка"><figcaption>Каштанка</figcaption></figure><figure><img loading="lazy" src="img/c/tom_soyer.jpg" alt="Том Сойер"><figcaption>Том Сойер</figcaption></figure><figure><img loading="lazy" src="img/c/soyuz_ryzhih.jpg" alt="Союз рыжих"><figcaption>Союз рыжих</figcaption></figure><figure><img loading="lazy" src="img/c/dama_s_sobachkoy.jpg" alt="Дама с собачкой"><figcaption>Дама с собачкой</figcaption></figure><figure><img loading="lazy" src="img/c/kavkazskiy_plennik.jpg" alt="Кавказский пленник"><figcaption>Кавказский пленник</figcaption></figure><figure><img loading="lazy" src="img/c/chelovek_nevidimka.jpg" alt="Человек-невидимка"><figcaption>Человек-невидимка</figcaption></figure><figure><img loading="lazy" src="img/c/vyuga_bulgakov.jpg" alt="Вьюга"><figcaption>Вьюга</figcaption></figure><figure><img loading="lazy" src="img/c/pod_palubnym_tentom.jpg" alt="Под палубным тентом"><figcaption>Под палубным тентом</figcaption></figure><figure><img loading="lazy" src="img/c/faraon_i_horal.jpg" alt="Фараон и хорал"><figcaption>Фараон и хорал</figcaption></figure><figure><img loading="lazy" src="img/c/magila_lva.jpg" alt="Магіла льва"><figcaption>Магіла льва</figcaption></figure><figure><img loading="lazy" src="img/c/sovinyi_ruchey.jpg" alt="Совиный ручей"><figcaption>Совиный ручей</figcaption></figure></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Прочтения</p>
+      <h2>Озвучьте свою книгу</h2>
+      <p class="sub">В «Кропке» можно открыть и свою любимую книгу, которой нет в каталоге, и озвучить её по-своему: поставить такие звуки и такую музыку, какие хотите, настроить переходы и громкость. Готовым прочтением можно поделиться с друзьями: они услышат его в своей копии книги.</p>
+      <p class="sub" style="font-family:Literata,serif;font-style:italic;color:var(--coral-text)">Скоро нейросеть сможет сама подбирать звуки к вашей книге, а прочтения других читателей появятся в общем списке.</p>
+    </div>
+    <div class="phone reveal"><img src="img/s/tab_readings.jpg" alt="Вкладка «Прочтения»"></div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <p class="kicker">Скачать</p>
+    <h2>Станьте одним из первых читателей</h2>
+    <div class="dl">
+      <div class="card">
+        <div class="tag">Android · сейчас</div>
+        <h3>Установить файлом</h3>
+        <p>Пока «Кропка» ждёт Google Play, её можно поставить напрямую — это та же бета, что у тестеров.</p>
+        <a class="big-dl" data-link="apk" href="#"><span><b>Скачать «Кропку»</b><small data-note="apk">APK для Android</small></span><span class="arr">↓</span></a>
+        <ol class="how">
+          <li>Откройте скачанный файл.</li>
+          <li>Если телефон спросит — разрешите установку из этого источника.</li>
+          <li>Надпись «приложение не проверено» — это нормально: в Play его ещё нет.</li>
+        </ol>
+      </div>
+      <div class="card tg">
+        <div class="tag">Google Play и iPhone · скоро</div>
+        <h3>Узнать первым</h3>
+        <p>Подпишитесь на канал — напишем, как только «Кропка» выйдет в Google Play и на iPhone. Там же новые книги и новости.</p>
+        <a class="big-dl tg-btn" data-link="telegram" href="#"><span><b>Канал в Telegram</b><small>Подписаться</small></span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <script>
   // Ссылки и тексты — в links.json: их меняют, не трогая страницу и QR-код.
   fetch('links.json', {cache: 'no-store'}).then(r => r.json()).then(cfg => {
-    const box = document.getElementById('links');
-    const items = (cfg.links || []).filter(l => l.url);
-    if (items.length) {
-      box.innerHTML = '';
-      items.forEach((l, i) => {
-        const a = document.createElement('a');
-        a.className = 'btn' + (i === 0 ? ' main' : '');
-        a.href = l.url;
-        a.innerHTML = '<span><b></b><small></small></span><span class="arr">→</span>';
-        a.querySelector('b').textContent = l.title;
-        a.querySelector('small').textContent = l.note || '';
-        box.appendChild(a);
-      });
-    }
-    if (cfg.about) document.getElementById('about-text').textContent = cfg.about;
+    document.querySelectorAll('[data-link]').forEach(a => {
+      const l = (cfg[a.dataset.link] || {});
+      if (l.url) { a.href = l.url; a.classList.remove('off'); }
+      if (l.note) { const n = a.querySelector('[data-note]'); if (n) n.textContent = l.note; }
+    });
   }).catch(() => {});
+  document.querySelectorAll('[data-link]').forEach(a => a.classList.add('off'));
+  // ряды обложек — дублируем для бесконечной ленты
+  document.querySelectorAll('.row').forEach(r => r.innerHTML += r.innerHTML);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
